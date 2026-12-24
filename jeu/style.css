@@ -273,3 +273,8 @@ body.coup::after{content:"";position:fixed;inset:0;pointer-events:none;backgroun
 
 /* tutoriel : estompé après 6 s sur la même étape, net dès qu'elle change */
 #tut.vu{animation:tutdim 1s 6s forwards}@keyframes tutdim{to{opacity:.55}}
+/* retour au survol et au clic sur la barre de compétences (sans mouvement pour mouvement réduit) */
+#skills button{transition:transform .12s ease,filter .12s ease}
+#skills button:hover{transform:translateY(-4px);filter:brightness(1.12)}
+#skills button:active{transform:translateY(1px) scale(.97)}
+@media(prefers-reduced-motion:reduce){#skills button,#skills button:hover,#skills button:active{transition:none;transform:none}}
