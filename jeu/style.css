@@ -270,3 +270,6 @@ body.coup::after{content:"";position:fixed;inset:0;pointer-events:none;backgroun
 #skills kbd{opacity:0;transition:opacity .15s}#skills button:hover kbd,#skills button:focus-visible kbd{opacity:1}
 /* boutons d'angle : pas de coupure du libellé « Sac I » */
 .corner{white-space:nowrap}#bagBtn{padding-right:14px}
+
+/* tutoriel : estompé après 6 s sur la même étape, net dès qu'elle change */
+#tut.vu{animation:tutdim 1s 6s forwards}@keyframes tutdim{to{opacity:.55}}
