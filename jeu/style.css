@@ -278,3 +278,8 @@ body.coup::after{content:"";position:fixed;inset:0;pointer-events:none;backgroun
 #skills button:hover{transform:translateY(-4px);filter:brightness(1.12)}
 #skills button:active{transform:translateY(1px) scale(.97)}
 @media(prefers-reduced-motion:reduce){#skills button,#skills button:hover,#skills button:active{transition:none;transform:none}}
+/* boutons d'angle : même relief que la barre de compétences, retour au survol et au clic */
+.corner{box-shadow:0 3px 0 #14182e,inset 0 1px 0 #ffffff1f;border:2px solid #14182e;transition:transform .12s ease,filter .12s ease}
+.corner:hover{transform:translateY(-2px);filter:brightness(1.15)}
+.corner:active{transform:translateY(2px);box-shadow:0 1px 0 #14182e}
+@media(prefers-reduced-motion:reduce){.corner,.corner:hover,.corner:active{transition:none;transform:none}}
