@@ -266,3 +266,5 @@ body.coup::after{content:"";position:fixed;inset:0;pointer-events:none;backgroun
 @media(prefers-reduced-motion:reduce){#skills button.pret{box-shadow:0 0 0 3px #ffe08a80}}
 /* HUD allégé : la rangée d'étoiles répète l'objectif, elle reste cachée sur PC */
 #pips{display:none}
+/* HUD allégé : les touches sous les compétences ne montrent qu'au survol */
+#skills kbd{opacity:0;transition:opacity .15s}#skills button:hover kbd,#skills button:focus-visible kbd{opacity:1}
