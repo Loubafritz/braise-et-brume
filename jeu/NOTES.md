@@ -238,3 +238,4 @@ Règle artistique demandée par l'auteur du jeu : **magnifique, monde en blocs (
 - **Conseils** : un conseil sans couleur n'est affiché que deux fois par session (`toN` dans `toast`), les urgents (`TOU`) jamais limités.
 - **Glissade prête** : `body.prete` (glissade disponible, au sol, hors combat hub) fait briller le bouton Glissade, test `pret`.
 - **Gros coup** : `coupT` (≥ 18 % de la vie) allume `body.coup::after`, un voile rouge sur les bords 0,42 s (jamais en mouvement réduit). Tester en vrai coup (`J.hit`), pas en ajoutant la classe à la main : la boucle la retire aussitôt.
+- **Pouvoirs prêts** : `.pret` sur Éclosion/Lucioles/Phare quand la flamme suffit et la recharge est finie (test `pouv`).
