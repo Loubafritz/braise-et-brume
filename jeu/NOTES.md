@@ -237,3 +237,4 @@ Règle artistique demandée par l'auteur du jeu : **magnifique, monde en blocs (
 - **Matière des armes** (`impacts.js`, table `MAIN` : son `so` → `matiere` de sound.js, arrêt `st`, secousse `sh`, marque `m`) : image et sensation seulement, aucun dégât. Nouvelle arme = une ligne dans `MAIN`. L'invité en ligne ne voit pas les marques. Test `impact` (9 armes).
 - **Conseils** : un conseil sans couleur n'est affiché que deux fois par session (`toN` dans `toast`), les urgents (`TOU`) jamais limités.
 - **Glissade prête** : `body.prete` (glissade disponible, au sol, hors combat hub) fait briller le bouton Glissade, test `pret`.
+- **Gros coup** : `coupT` (≥ 18 % de la vie) allume `body.coup::after`, un voile rouge sur les bords 0,42 s (jamais en mouvement réduit). Tester en vrai coup (`J.hit`), pas en ajoutant la classe à la main : la boucle la retire aussitôt.

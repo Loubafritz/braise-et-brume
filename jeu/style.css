@@ -255,3 +255,8 @@ body.coarse #useBtn{top:auto;left:auto;transform:none;right:calc(max(10px,env(sa
 /* glissade prête : le bouton brille une fois, sans gêner le jeu */
 .prete #skills button[data-a=dash]{box-shadow:0 0 0 3px #bfeaff80,0 0 14px 2px #9fe4ffaa,inset 0 -4px 0 #0004}
 @media(prefers-reduced-motion:reduce){.prete #skills button[data-a=dash]{box-shadow:0 0 0 3px #bfeaff80}}
+
+/* gros coup reçu : bords rouges qui s'éteignent (jamais en mouvement réduit) */
+body.coup::after{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,#c4201f00 52%,#c4201fb8 100%);animation:coup .42s ease-out forwards;z-index:60}
+@keyframes coup{from{opacity:1}to{opacity:0}}
+@media(prefers-reduced-motion:reduce){body.coup::after{animation:none;opacity:0}}
