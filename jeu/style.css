@@ -264,3 +264,5 @@ body.coup::after{content:"";position:fixed;inset:0;pointer-events:none;backgroun
 /* pouvoir prêt (assez de flamme, pas en recharge) : le bouton brille */
 #skills button.pret{box-shadow:0 0 0 3px #ffe08a80,0 0 14px 2px #ffd46aaa,inset 0 -4px 0 #0004}
 @media(prefers-reduced-motion:reduce){#skills button.pret{box-shadow:0 0 0 3px #ffe08a80}}
+/* HUD allégé : la rangée d'étoiles répète l'objectif, elle reste cachée sur PC */
+#pips{display:none}
