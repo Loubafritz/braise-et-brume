@@ -241,3 +241,4 @@ Règle artistique demandée par l'auteur du jeu : **magnifique, monde en blocs (
 - **Pouvoirs prêts** : `.pret` sur Éclosion/Lucioles/Phare quand la flamme suffit et la recharge est finie (test `pouv`).
 - **Cible** : anneau doré sous l'ennemi éveillé le plus proche (moins de 9 m) et flèche au-dessus, dessiné dans le HUD (`pj`). Test `cible`.
 - **Quitter le jeu** : bouton du menu Pause seulement dans l'app Windows (`window.jeuPC`, pont `quitter`). Absent du web et de Biliba.
+- **Coup de grâce** : frapper un ennemi étourdi (`e.stun>0`, pas un boss, pas un dégât sur la durée) fait 50 % de dégâts en plus, message « Coup de grâce ! » au plus toutes les 0,8 s.
