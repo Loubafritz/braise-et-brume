@@ -26,7 +26,7 @@ jobs:
           "Installé : $($exe.FullName) $($exe.VersionInfo.ProductVersion)"
           Start-Process $exe.FullName
           $ok = $false
-          foreach ($i in 1..36) { Start-Sleep 5; if (Get-ChildItem "$env:LOCALAPPDATA\*updater\pending" -Filter "*$neuve*.exe" -ErrorAction SilentlyContinue) { $ok = $true; break } }
+          foreach ($i in 1..36) { Start-Sleep 5; if (Test-Path "$env:LOCALAPPDATA\braise-et-brume-updater\pending\Braise-et-Brume-Setup-$neuve.exe") { $ok = $true; break } }
           Get-ChildItem "$env:LOCALAPPDATA\*updater" -Recurse -ErrorAction SilentlyContinue | Select-Object FullName, Length | Format-Table -AutoSize | Out-String -Width 200
           $p = Get-Process 'Braise et Brume' -ErrorAction SilentlyContinue | Where-Object MainWindowHandle -ne 0
           "Fenêtre : $($p.MainWindowTitle)"
