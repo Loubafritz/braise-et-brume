@@ -248,3 +248,4 @@ Règle artistique demandée par l'auteur du jeu : **magnifique, monde en blocs (
 - **Cible sur les boss** : le repère doré s'applique aussi aux boss éveillés (plus d'exception `bossE`).
 - **Retour des compétences** : au survol le bouton monte de 4 px, au clic il s'enfonce (`#skills button:hover/:active`, désactivé en mouvement réduit).
 - **Boutons d'angle** : même relief que la barre de compétences (ombre, bordure, retour au survol et au clic).
+- **Colonne de butin** : hauteur réduite (`drop`, 2,4 + 0,5 × rareté) ; cahier des charges dans `CAHIER.md`.
