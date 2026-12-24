@@ -246,3 +246,8 @@ body.coarse #useBtn{top:auto;left:auto;transform:none;right:calc(max(10px,env(sa
 .coarse #neuf{bottom:auto;top:auto;left:16px;right:auto;bottom:210px;max-width:230px}.coarse #neuf kbd{display:none}
 @media(prefers-reduced-motion:reduce){#neuf{animation:none}}
 @media(max-height:480px){.coarse #neuf{left:200px;bottom:14px}}
+
+/* vie basse : bords d'écran assombris ; huile prête : son bouton appelle */
+#hud::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity .35s;box-shadow:inset 0 0 130px 34px #3a0a12e0;z-index:-1}.peril #hud::before{opacity:1;animation:peril 1.1s ease-in-out infinite}@keyframes peril{50%{opacity:.55}}
+.fiole #skills button[data-a=flask]{outline:3px solid #9af0c8;box-shadow:0 0 18px 4px #77dcb5cc,inset 0 -4px 0 #0004;animation:fiole .7s ease-in-out infinite alternate}@keyframes fiole{to{transform:translateY(-6px)}}
+@media(prefers-reduced-motion:reduce){.peril #hud::before,.fiole #skills button[data-a=flask]{animation:none}}
