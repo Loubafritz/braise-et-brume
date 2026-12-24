@@ -245,3 +245,4 @@ Règle artistique demandée par l'auteur du jeu : **magnifique, monde en blocs (
 - **HUD allégé** : étoiles d'objectif masquées sur PC ; touches sous les compétences visibles seulement au survol (`#skills kbd`).
 - **Boutons d'angle** : `white-space:nowrap` sur `.corner` pour que « Sac I » ne soit pas coupé.
 - **Tutoriel estompé** : `#tut.vu` passe à 0,55 d'opacité après 6 s sur la même étape ; net dès que l'étape change (`tutor`, test `tut`).
+- **Cible sur les boss** : le repère doré s'applique aussi aux boss éveillés (plus d'exception `bossE`).
