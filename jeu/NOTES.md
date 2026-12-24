@@ -240,3 +240,4 @@ Règle artistique demandée par l'auteur du jeu : **magnifique, monde en blocs (
 - **Gros coup** : `coupT` (≥ 18 % de la vie) allume `body.coup::after`, un voile rouge sur les bords 0,42 s (jamais en mouvement réduit). Tester en vrai coup (`J.hit`), pas en ajoutant la classe à la main : la boucle la retire aussitôt.
 - **Pouvoirs prêts** : `.pret` sur Éclosion/Lucioles/Phare quand la flamme suffit et la recharge est finie (test `pouv`).
 - **Cible** : anneau doré sous l'ennemi éveillé le plus proche (moins de 9 m) et flèche au-dessus, dessiné dans le HUD (`pj`). Test `cible`.
+- **Quitter le jeu** : bouton du menu Pause seulement dans l'app Windows (`window.jeuPC`, pont `quitter`). Absent du web et de Biliba.
