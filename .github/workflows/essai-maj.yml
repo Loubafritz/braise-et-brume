@@ -1,0 +1,37 @@
+# Essai réel sous Windows : installe une ancienne version, la lance, et vérifie qu'elle se met à jour seule.
+name: Essai de mise à jour
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/essai-maj.yml]
+permissions:
+  contents: read
+jobs:
+  essai:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          ANCIENNE: 2.2.0
+        run: |
+          $neuve = (gh release view --json tagName --jq .tagName).TrimStart('v')
+          gh release download "v$env:ANCIENNE" --pattern '*.exe'
+          Start-Process ".\Braise-et-Brume-Setup-$env:ANCIENNE.exe" -ArgumentList '/S' -Wait
+          $exe = Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter 'Braise et Brume.exe' | Select-Object -First 1
+          if (-not $exe) { throw 'pas installé' }
+          "Installé : $($exe.FullName) $($exe.VersionInfo.ProductVersion)"
+          Start-Process $exe.FullName
+          $ok = $false
+          foreach ($i in 1..36) { Start-Sleep 5; if (Get-ChildItem "$env:LOCALAPPDATA\*updater\pending" -Filter "*$neuve*.exe" -ErrorAction SilentlyContinue) { $ok = $true; break } }
+          Get-ChildItem "$env:LOCALAPPDATA\*updater" -Recurse -ErrorAction SilentlyContinue | Select-Object FullName, Length | Format-Table -AutoSize | Out-String -Width 200
+          $p = Get-Process 'Braise et Brume' -ErrorAction SilentlyContinue | Where-Object MainWindowHandle -ne 0
+          "Fenêtre : $($p.MainWindowTitle)"
+          if (-not $ok) { throw "la version $neuve n'a pas été téléchargée" }
+          Start-Sleep 10
+          $p | ForEach-Object { [void]$_.CloseMainWindow() }
+          foreach ($i in 1..24) { Start-Sleep 5; $v = (Get-Item $exe.FullName -ErrorAction SilentlyContinue).VersionInfo.ProductVersion; if ("$v" -like "$neuve*") { "Mis à jour seul : $v"; exit 0 } }
+          throw "toujours en $v"
