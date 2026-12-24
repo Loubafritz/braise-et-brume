@@ -12,8 +12,8 @@ jobs:
   setup:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
@@ -23,13 +23,27 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           V=$(node -p "require('./package.json').version")
-          if gh release view "v$V" >/dev/null 2>&1; then echo "neuf=non" >> "$GITHUB_OUTPUT"; echo "v$V existe déjà"; else echo "neuf=oui" >> "$GITHUB_OUTPUT"; fi
+          echo "v=$V" >> "$GITHUB_OUTPUT"
+          # complète seulement si latest.yml est là : c'est le fichier que lit la mise à jour
+          if gh release view "v$V" --json assets --jq '.assets[].name' 2>/dev/null | grep -qx latest.yml; then echo "neuf=non" >> "$GITHUB_OUTPUT"; echo "v$V existe déjà"; else echo "neuf=oui" >> "$GITHUB_OUTPUT"; fi
       - if: steps.v.outputs.neuf == 'oui'
         run: npm ci
       - if: steps.v.outputs.neuf == 'oui'
         run: node outils/prepare.js
       - if: steps.v.outputs.neuf == 'oui'
-        run: npx electron-builder --win nsis --x64 --publish always
+        run: npx electron-builder --win nsis --x64 --publish never
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+      # brouillon d'abord : personne ne voit une version à moitié envoyée
+      - if: steps.v.outputs.neuf == 'oui'
+        shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+          V: ${{ steps.v.outputs.v }}
+        run: |
+          ls -la dist
+          test -f dist/latest.yml
+          gh release view "v$V" >/dev/null 2>&1 || gh release create "v$V" --draft --target "$GITHUB_SHA" --title "Braise et Brume $V" --notes "Télécharge **Braise-et-Brume-Setup-$V.exe** et lance-le. Déjà installé ? Le jeu se met à jour tout seul."
+          gh release upload "v$V" --clobber dist/*.exe dist/*.blockmap
+          gh release upload "v$V" --clobber dist/latest.yml
+          gh release edit "v$V" --draft=false --latest --title "Braise et Brume $V"
