@@ -251,3 +251,7 @@ body.coarse #useBtn{top:auto;left:auto;transform:none;right:calc(max(10px,env(sa
 #hud::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity .35s;box-shadow:inset 0 0 130px 34px #3a0a12e0;z-index:-1}.peril #hud::before{opacity:1;animation:peril 1.1s ease-in-out infinite}@keyframes peril{50%{opacity:.55}}
 .fiole #skills button[data-a=flask]{outline:3px solid #9af0c8;box-shadow:0 0 18px 4px #77dcb5cc,inset 0 -4px 0 #0004;animation:fiole .7s ease-in-out infinite alternate}@keyframes fiole{to{transform:translateY(-6px)}}
 @media(prefers-reduced-motion:reduce){.peril #hud::before,.fiole #skills button[data-a=flask]{animation:none}}
+
+/* glissade prête : le bouton brille une fois, sans gêner le jeu */
+.prete #skills button[data-a=dash]{box-shadow:0 0 0 3px #bfeaff80,0 0 14px 2px #9fe4ffaa,inset 0 -4px 0 #0004}
+@media(prefers-reduced-motion:reduce){.prete #skills button[data-a=dash]{box-shadow:0 0 0 3px #bfeaff80}}

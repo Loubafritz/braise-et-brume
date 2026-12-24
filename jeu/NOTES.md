@@ -236,3 +236,4 @@ Règle artistique demandée par l'auteur du jeu : **magnifique, monde en blocs (
 - **Réactivité** : `TAMP`/`tampon` = mémoire des touches 0,3 s (glissade, saut, pouvoirs, braise), test `tampon`. `body.peril` (vie < 35 %) et `body.fiole` (huile prête et vie < 50 %), test `peril`.
 - **Matière des armes** (`impacts.js`, table `MAIN` : son `so` → `matiere` de sound.js, arrêt `st`, secousse `sh`, marque `m`) : image et sensation seulement, aucun dégât. Nouvelle arme = une ligne dans `MAIN`. L'invité en ligne ne voit pas les marques. Test `impact` (9 armes).
 - **Conseils** : un conseil sans couleur n'est affiché que deux fois par session (`toN` dans `toast`), les urgents (`TOU`) jamais limités.
+- **Glissade prête** : `body.prete` (glissade disponible, au sol, hors combat hub) fait briller le bouton Glissade, test `pret`.
