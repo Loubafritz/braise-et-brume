@@ -1,0 +1,55 @@
+{
+  "name": "braise-et-brume",
+  "productName": "Braise et Brume",
+  "version": "2.1.4",
+  "description": "Braise et Brume, un jeu d'action en cubes",
+  "author": "Braise et Brume",
+  "private": true,
+  "main": "app/main.js",
+  "scripts": {
+    "prepare-jeu": "node outils/prepare.js",
+    "start": "node outils/prepare.js && electron .",
+    "setup": "node outils/prepare.js && electron-builder --win nsis --x64 --publish never"
+  },
+  "build": {
+    "appId": "fr.braiseetbrume.jeu",
+    "files": [
+      "app/**",
+      "sortie-jeu/**",
+      "package.json"
+    ],
+    "electronLanguages": [
+      "fr",
+      "en-US"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "deleteAppDataOnUninstall": false,
+      "language": "1036",
+      "artifactName": "Braise-et-Brume-Setup-${version}.${ext}"
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "Loubafritz",
+      "repo": "braise-et-brume",
+      "releaseType": "release"
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "three": "0.170.0"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11"
+  },
+  "repository": "github:Loubafritz/braise-et-brume"
+}

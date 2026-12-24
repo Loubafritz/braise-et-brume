@@ -1,0 +1,8 @@
+// Éclair en cubes entre des points (image seulement). `effet(objet,durée,fn(o,k))` vient du jeu.
+import * as T from 'three';
+const B=new T.BoxGeometry(1,1,1);
+export function eclairs(scene,effet,pts,doux){const S=[],R=Math.random;for(let i=1;i<pts.length;i++){const[a,b]=[pts[i-1],pts[i]],d=Math.hypot(b.x-a.x,b.z-a.z)||1,n=Math.max(3,Math.round(d/.75)),nx=(b.z-a.z)/d,nz=-(b.x-a.x)/d;let p=[a.x,a.y,a.z];
+  for(let k=1;k<=n;k++){const u=k/n,j=k===n?0:(R()-.5)*1.1,q=[a.x+(b.x-a.x)*u+nx*j,a.y+(b.y-a.y)*u+(k===n?0:(R()-.5)*.8+Math.sin(u*3.14)*.5),a.z+(b.z-a.z)*u+nz*j];S.push([p,q,i,.15]);if(k<n&&R()<.35){const w=R()*6.283;S.push([q,[q[0]+Math.sin(w)*.8,q[1]+(R()-.3)*.8,q[2]+Math.cos(w)*.8],i,.08])}p=q}}
+ const n=S.length,g=new T.Group(),mats=[new T.MeshBasicMaterial({color:0xfffbe0,transparent:true,fog:false}),new T.MeshBasicMaterial({color:0x9a8cff,transparent:true,opacity:.5,depthWrite:false,blending:T.AdditiveBlending,fog:false})],M=new T.Matrix4(),q=new T.Quaternion(),v=new T.Vector3(),z=new T.Vector3(0,0,1),s=new T.Vector3(),c=new T.Vector3();
+ const L=mats.map((m,j)=>{const o=new T.InstancedMesh(B,m,n);o.frustumCulled=false;g.add(o);return o});scene.add(g);
+ effet(g,doux?.35:.5,(g,k)=>{const t=k*(doux?.35:.5);S.forEach(([a,b,i,w],x)=>{const on=t>(i-1)*.045;v.set(b[0]-a[0],b[1]-a[1],b[2]-a[2]);const l=v.length();q.setFromUnitVectors(z,v.normalize());c.set((a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2);L.forEach((o,j)=>{const W=on?w*(j?3.2:1)*(1-k*.5):.001;o.setMatrixAt(x,M.compose(c,q,s.set(W,W,on?l+W*.6:.001)))})});const f=doux?1-k:(k<.75?.75+.25*Math.sin(k*70):(1-k)*4);mats[0].opacity=f;mats[1].opacity=.5*f;for(const o of L)o.instanceMatrix.needsUpdate=true;if(k>=1){for(const o of L)o.dispose();mats.forEach(m=>m.dispose())}})}

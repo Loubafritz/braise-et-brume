@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Braise et Brume</title>
+<meta name="claude:search" content="Braise et Brume, un jeu d'action-RPG en 3D vu de haut : on dirige une petite lampe vivante depuis un village refuge à travers des îles en cubes (style voxel) noyées de brume, on combat des créatures, on rallume des lampadaires et on ramasse de l'équipement. Hack and slash, dungeon crawler, donjons générés, quatre zones, quatre boss, saut et attaque plongeante, compagnons, forge, missions, objets légendaires et mode sans fin, jeu à deux sur un écran ou en ligne, histoire et cinématiques. Monde en blocs aux matières mates, ombres douces et lumière chaude. Clavier-souris ou tactile.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="polices.css">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<canvas id="scene" aria-label="Zone de jeu"></canvas>
+<canvas id="over" aria-hidden="true"></canvas>
+
+<div id="hud" hidden>
+  <div id="goal"><b id="goalT"></b><span id="goalS"></span><div id="pips" aria-hidden="true"></div><span id="epr" hidden></span><div id="quests"></div></div>
+  <div id="banner" hidden><b></b><span></span></div>
+  <button id="useBtn" hidden>Parler<kbd>E</kbd></button>
+  <div id="purse" title="Cire"><i></i><b id="waxT">0</b></div>
+  <div id="boss" hidden><b id="bossN"></b><div class="bar"><i id="bossB"></i></div><div id="bossF" hidden><img alt="" width="24" height="24"><span><i></i></span><small></small></div></div>
+  <div id="nets" role="status" hidden></div>
+  <div id="p2" hidden><b>Joueur 2</b><div class="bar hp"><i id="p2B"></i></div><div class="bar fl"><i id="p2F"></i></div></div>
+  <div id="toasts" aria-live="polite"></div>
+  <button id="bagBtn" class="corner">Sac <kbd>I</kbd></button>
+  <button id="pauseBtn" class="corner">Pause</button>
+  <div id="dock">
+    <div id="vitals">
+      <div class="bar hp"><i id="hpB"></i><span id="hpT"></span></div>
+      <div class="bar fl"><i id="flB"></i></div>
+      <div class="bar xp"><i id="xpB"></i></div>
+      <small id="lvT"></small>
+    </div>
+    <div id="skills">
+      <button data-a="ember"><em>Braise</em><kbd>Clic droit</kbd><i></i><b></b></button>
+      <button data-a="nova"><em>Éclosion</em><kbd>1</kbd><i></i></button>
+      <button data-a="flies"><em>Lucioles</em><kbd>2</kbd><i></i></button>
+      <button data-a="trois" style="display:none"><em></em><kbd>3</kbd><i></i></button>
+      <button data-a="flask"><em>Huile</em><kbd>F</kbd><i></i></button>
+      <button data-a="dash"><em>Glissade</em><kbd>Maj</kbd><i></i></button>
+      <button data-a="jump"><em>Saut</em><kbd>Espace</kbd><i></i></button>
+      <button data-a="swap" style="display:none"><em>Relais</em><kbd>R</kbd><i></i></button>
+      <button data-a="hit" class="touch"><em>Frapper</em></button>
+    </div>
+  </div>
+  <div id="tut" role="status" hidden></div>
+  <div id="stick" hidden><i></i></div>
+</div>
+
+<main id="menu" class="screen">
+  <h1>Braise<br><span>et Brume</span></h1>
+  <p class="lead">Le monde s'est éteint. Tu es une petite lampe qui marche encore. Traverse la brume, rallume les lampadaires.</p>
+  <button id="play" class="main" disabled>Chargement…</button>
+  <div class="row"><button id="duo" class="link">Multijoueur</button><button id="opt" class="link">Paramètres</button></div>
+  <p class="keys"><b>ZQSD / flèches</b> bouger · <b>clic</b> frapper · <b>clic droit</b> braise · <b>espace</b> sauter (puis clic pour plonger) · <b>Maj</b> glisser · <b>E</b> parler · <b>1, 2, 3</b> pouvoirs · <b>R</b> changer d’arme · <b>F</b> se soigner · <b>I</b> sac · <b>M</b> carte · <b>N</b> son · manette acceptée</p>
+  <button id="wipe" class="link">Effacer ma progression</button>
+</main>
+
+<div id="scn" hidden role="dialog" aria-label="Cinématique"><i></i><button id="scnNo" class="link">Passer</button><div id="scnBox"><b id="scnW"></b><p id="scnT"></p><button id="scnGo" class="main">Suite</button></div></div>
+
+<div id="modal" class="screen" hidden role="dialog" aria-modal="true"></div>
+<script type="module" src="game.js"></script>
+</body>
+</html>

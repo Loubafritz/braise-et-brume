@@ -1,0 +1,9 @@
+// Averse, orage et blizzard en cubes : gouttes, éclaboussures au sol et flocons (image seulement). k : 1 averse, 2 orage, 3 blizzard.
+import * as T from 'three';
+const B=new T.BoxGeometry(1,1,1),o=new T.Object3D(),R=Math.random;
+export function meteo(scene){const N=230,E=70,mk=(n,c,op)=>{const m=new T.InstancedMesh(B,new T.MeshBasicMaterial({color:c,transparent:true,opacity:op,depthWrite:false,fog:false}),n);m.frustumCulled=false;m.visible=false;m.renderOrder=3;scene.add(m);return m},g=mk(N,0xd8ecff,.5),e=mk(E,0xe6f6ff,.6),P=Array.from({length:N},()=>[R()*34-17,R()*15,R()*30-15,.7+R()*.6,R()*6]),S=Array.from({length:E},()=>[0,0,R()*.5,0]);
+ return{step(dt,k,f,x,z,sol,moitie){const on=f>.03&&k>0,b=k===3;g.visible=on;e.visible=on&&!b;if(!on)return;
+  const n=Math.round(N*Math.min(1,f*1.2)*(k===1?.75:1)*(moitie?.5:1)),vx=k===1?1.6:k===2?5:-8,vy=b?-5:k===2?-24:-19;g.count=n;g.material.opacity=(b?.95:.5)*Math.min(1,f*2);g.material.color.set(b?0xffffff:k===2?0xc4d2ff:0xdaf0ff);
+  for(let i=0;i<n;i++){const p=P[i];p[0]+=vx*p[3]*dt;p[1]+=vy*p[3]*dt;if(b)p[2]+=Math.sin(p[4]+=dt*2)*dt*1.6;if(p[1]<0||Math.abs(p[0])>18){p[0]=R()*34-17;p[1]=p[1]<0?13+R()*3:R()*15;p[2]=R()*30-15}
+   o.position.set(x+p[0],p[1],z+p[2]);if(b){o.rotation.set(p[4],p[4]*.7,0);o.scale.setScalar(.09+p[3]*.08)}else{o.rotation.set(0,0,Math.atan2(vx,-vy));o.scale.set(.045,.95*p[3],.045)}o.updateMatrix();g.setMatrixAt(i,o.matrix)}g.instanceMatrix.needsUpdate=true;
+  if(b)return;const q=Math.round(E*f*(moitie?.5:1));e.count=q;for(let i=0;i<q;i++){const s=S[i];s[2]-=dt;if(s[2]<=0){s[2]=.28+R()*.16;s[3]=s[2];s[0]=x+R()*24-12;s[1]=z+R()*20-10;if(!sol(s[0],s[1]))s[3]=0}const u=s[3]?1-s[2]/s[3]:1,w=s[3]?.1+.34*u:.001;o.position.set(s[0],.06+Math.sin(u*3.14)*.16,s[1]);o.rotation.set(0,i,0);o.scale.set(w,.05*(1-u)+.012,w);o.updateMatrix();e.setMatrixAt(i,o.matrix)}e.instanceMatrix.needsUpdate=true}}}

@@ -1,0 +1,14 @@
+// Débris : une créature vaincue s'écroule en ses propres cubes. On prélève des points colorés sur ses pièces (gardés par `cle`), puis une seule série instanciée les anime.
+import * as T from 'three';
+export function debris(scene,max=420){
+ const m=new T.InstancedMesh(new T.BoxGeometry(1,1,1),new T.MeshStandardMaterial({roughness:.75}),max),l=[],pts={},M=new T.Matrix4,Q=new T.Quaternion,E=new T.Euler,P=new T.Vector3,S=new T.Vector3,C=new T.Color,I=new T.Matrix4;
+ m.count=0;m.frustumCulled=false;m.setColorAt(0,C.set(0xffffff));scene.add(m);
+ function preleve(g){const r=[],src=[];g.updateWorldMatrix(true,true);I.copy(g.matrixWorld).invert();g.traverse(o=>{if(o.isMesh&&o.visible&&!o.material.transparent&&o.geometry.index)src.push(o)});let tot=0;for(const o of src)tot+=o.geometry.index.count;
+  if(!tot)return r;const N=220;for(const o of src){const G=o.geometry,p=G.attributes.position,c=G.attributes.color,ix=G.index,n=Math.max(1,Math.round(N*ix.count/tot)),W=M.multiplyMatrices(I,o.matrixWorld);for(let i=0;i<n;i++){const t=Math.floor(Math.random()*ix.count/3)*3,a=ix.getX(t),b=ix.getX(t+1),d=ix.getX(t+2);P.set((p.getX(a)+p.getX(b)+p.getX(d))/3,(p.getY(a)+p.getY(b)+p.getY(d))/3,(p.getZ(a)+p.getZ(b)+p.getZ(d))/3).applyMatrix4(W);C.copy(o.material.color);if(c)C.setRGB(C.r*c.getX(a),C.g*c.getY(a),C.b*c.getZ(a));r.push([P.x,P.y,P.z,C.r,C.g,C.b])}}for(let i=r.length;--i>0;){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]]}return r}
+ return{m,l,
+  // g : modèle au moment du coup fatal ; (ux,uz) : direction du coup ; f : force.
+  jette(g,cle,n,ux,uz,f,t,plus=0){const L=pts[cle]||=preleve(g);if(!L.length)return;g.updateWorldMatrix(true,false);const s0=g.scale.x,k0=Math.floor(Math.random()*L.length);for(let i=0;i<n;i++){const a=L[(k0+i)%L.length];if(l.length>=max)l.shift();P.set(a[0],a[1],a[2]).applyMatrix4(g.matrixWorld);const x=P.x-g.position.x,z=P.z-g.position.z,v=f*(.35+Math.random()*.65);
+   l.push({x:P.x,y:Math.max(.12,P.y),z:P.z,vx:ux*v+x*2.4+(Math.random()-.5)*1.6,vz:uz*v+z*2.4+(Math.random()-.5)*1.6,vy:2.2+Math.random()*3.8,s:t*(i%5?.6+Math.random()*.55:1.35)*Math.min(1.5,Math.max(.7,s0)),r:Math.random()*6,w:(Math.random()-.5)*16,q:Math.random()*6,t:1.15+plus+Math.random()*(.75+plus),c:[a[3],a[4],a[5]],b:0})}},
+  tick(dt,sol){for(let i=l.length;i--;){const p=l[i];if((p.t-=dt)<=0||p.y<-5){l.splice(i,1);continue}p.vy-=19*dt;p.x+=p.vx*dt;p.z+=p.vz*dt;p.y+=p.vy*dt;const h=p.s*.5;if(p.y<h&&p.y>h-.6&&p.vy<0&&sol(p.x,p.z)){p.y=h;if(p.vy<-2.2){p.vy*=-.38;p.vx*=.62;p.vz*=.62;p.w*=.6}else{p.vy=0;p.vx*=.8;p.vz*=.8;p.w=0;p.r=Math.round(p.r/1.5708)*1.5708;p.b=1}}p.r+=p.w*dt}
+   m.count=l.length;if(!l.length)return;l.forEach((p,i)=>{Q.setFromEuler(E.set(p.r,p.q,p.b?0:p.r*.6));M.compose(P.set(p.x,p.y,p.z),Q,S.setScalar(p.s*Math.min(1,p.t*3.2)));m.setMatrixAt(i,M);m.setColorAt(i,C.setRGB(...p.c))});m.instanceMatrix.needsUpdate=m.instanceColor.needsUpdate=true},
+  vide(){l.length=0;m.count=0}}}

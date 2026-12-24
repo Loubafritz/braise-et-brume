@@ -1,0 +1,35 @@
+# À chaque changement de version dans package.json : fabrique le setup Windows et le met dans les Releases.
+# Le jeu installé y trouve ses mises à jour.
+name: Setup Windows
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: setup
+jobs:
+  setup:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - id: v
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V=$(node -p "require('./package.json').version")
+          if gh release view "v$V" >/dev/null 2>&1; then echo "neuf=non" >> "$GITHUB_OUTPUT"; echo "v$V existe déjà"; else echo "neuf=oui" >> "$GITHUB_OUTPUT"; fi
+      - if: steps.v.outputs.neuf == 'oui'
+        run: npm ci
+      - if: steps.v.outputs.neuf == 'oui'
+        run: node outils/prepare.js
+      - if: steps.v.outputs.neuf == 'oui'
+        run: npx electron-builder --win nsis --x64 --publish always
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
