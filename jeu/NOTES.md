@@ -239,3 +239,4 @@ Règle artistique demandée par l'auteur du jeu : **magnifique, monde en blocs (
 - **Glissade prête** : `body.prete` (glissade disponible, au sol, hors combat hub) fait briller le bouton Glissade, test `pret`.
 - **Gros coup** : `coupT` (≥ 18 % de la vie) allume `body.coup::after`, un voile rouge sur les bords 0,42 s (jamais en mouvement réduit). Tester en vrai coup (`J.hit`), pas en ajoutant la classe à la main : la boucle la retire aussitôt.
 - **Pouvoirs prêts** : `.pret` sur Éclosion/Lucioles/Phare quand la flamme suffit et la recharge est finie (test `pouv`).
+- **Cible** : anneau doré sous l'ennemi éveillé le plus proche (moins de 9 m) et flèche au-dessus, dessiné dans le HUD (`pj`). Test `cible`.
