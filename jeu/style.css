@@ -268,3 +268,5 @@ body.coup::after{content:"";position:fixed;inset:0;pointer-events:none;backgroun
 #pips{display:none}
 /* HUD allégé : les touches sous les compétences ne montrent qu'au survol */
 #skills kbd{opacity:0;transition:opacity .15s}#skills button:hover kbd,#skills button:focus-visible kbd{opacity:1}
+/* boutons d'angle : pas de coupure du libellé « Sac I » */
+.corner{white-space:nowrap}#bagBtn{padding-right:14px}

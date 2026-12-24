@@ -243,3 +243,4 @@ Règle artistique demandée par l'auteur du jeu : **magnifique, monde en blocs (
 - **Quitter le jeu** : bouton du menu Pause seulement dans l'app Windows (`window.jeuPC`, pont `quitter`). Absent du web et de Biliba.
 - **Coup de grâce** : frapper un ennemi étourdi (`e.stun>0`, pas un boss, pas un dégât sur la durée) fait 50 % de dégâts en plus, message « Coup de grâce ! » au plus toutes les 0,8 s.
 - **HUD allégé** : étoiles d'objectif masquées sur PC ; touches sous les compétences visibles seulement au survol (`#skills kbd`).
+- **Boutons d'angle** : `white-space:nowrap` sur `.corner` pour que « Sac I » ne soit pas coupé.
